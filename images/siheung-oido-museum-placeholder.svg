@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="시흥오이도박물관 임시 그림: 조개더미 언덕과 박물관 건물, 멀리 오이도 빨간 등대">
+  <title>시흥오이도박물관 (임시 그림)</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb8ee"/>
+      <stop offset="1" stop-color="#e6f0fb"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb0d8"/>
+      <stop offset="1" stop-color="#4d86b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 하늘 -->
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="150" cy="90" rx="74" ry="15"/><ellipse cx="200" cy="76" rx="46" ry="12"/>
+    <ellipse cx="590" cy="120" rx="82" ry="14"/><ellipse cx="640" cy="106" rx="48" ry="11"/>
+  </g>
+
+  <!-- 바다 -->
+  <rect y="270" width="800" height="90" fill="url(#sea)"/>
+  <g stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round" fill="none">
+    <path d="M40 300 q14 -6 28 0 t28 0"/><path d="M420 322 q14 -6 28 0 t28 0"/><path d="M620 294 q14 -6 28 0 t28 0"/>
+  </g>
+
+  <!-- 멀리 보이는 오이도 빨간 등대 -->
+  <g>
+    <rect x="662" y="188" width="30" height="82" fill="#d8392b"/>
+    <rect x="662" y="212" width="30" height="10" fill="#ffffff"/>
+    <rect x="662" y="238" width="30" height="10" fill="#ffffff"/>
+    <rect x="656" y="180" width="42" height="10" fill="#8f251c"/>
+    <rect x="666" y="160" width="22" height="20" fill="#f8f2c8" stroke="#8f251c" stroke-width="3"/>
+    <path d="M660 160 L677 142 L694 160 Z" fill="#8f251c"/>
+  </g>
+
+  <!-- 땅 -->
+  <rect y="350" width="800" height="150" fill="#9cc47a"/>
+  <path d="M0 360 C120 340 220 352 320 358 L320 380 L0 380 Z" fill="#8bb669"/>
+
+  <!-- 조개더미 언덕 -->
+  <path d="M-20 430 C80 330 220 300 340 340 C400 358 430 392 470 430 Z" fill="#d9cdb2"/>
+  <path d="M-20 430 C80 330 220 300 340 340 C320 352 200 348 100 400 L-20 440 Z" fill="#c9bb9a" opacity="0.6"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="110" cy="392" rx="12" ry="7" transform="rotate(-20 110 392)"/>
+    <ellipse cx="170" cy="362" rx="11" ry="6" transform="rotate(10 170 362)"/>
+    <ellipse cx="240" cy="352" rx="12" ry="7" transform="rotate(-8 240 352)"/>
+    <ellipse cx="290" cy="376" rx="10" ry="6" transform="rotate(25 290 376)"/>
+    <ellipse cx="205" cy="402" rx="11" ry="6" transform="rotate(-15 205 402)"/>
+    <ellipse cx="350" cy="404" rx="12" ry="7" transform="rotate(8 350 404)"/>
+  </g>
+  <g fill="#8a6f4a" opacity="0.8">
+    <ellipse cx="140" cy="372" rx="8" ry="5"/><ellipse cx="262" cy="388" rx="8" ry="5"/><ellipse cx="320" cy="360" rx="7" ry="4.5"/>
+  </g>
+
+  <!-- 박물관 건물 -->
+  <g>
+    <path d="M430 392 L430 300 L520 262 L700 262 L760 300 L760 392 Z" fill="#f2f0ea"/>
+    <path d="M430 300 L520 262 L700 262 L760 300 Z" fill="#c8c3b4"/>
+    <path d="M430 300 L760 300" stroke="#a9a493" stroke-width="3"/>
+    <!-- 유리창 -->
+    <g fill="#7fb0d8" stroke="#5a8db8" stroke-width="2">
+      <rect x="456" y="320" width="56" height="48"/><rect x="528" y="320" width="56" height="48"/>
+      <rect x="600" y="320" width="56" height="48"/><rect x="672" y="320" width="56" height="48"/>
+    </g>
+    <g stroke="#5a8db8" stroke-width="2"><path d="M484 320 V368 M556 320 V368 M628 320 V368 M700 320 V368"/></g>
+    <!-- 입구 -->
+    <rect x="410" y="350" width="34" height="42" fill="#6b5a45"/>
+  </g>
+
+  <!-- 육교 기둥 -->
+  <g fill="#b9b3a2">
+    <rect x="450" y="392" width="12" height="40"/><rect x="494" y="392" width="12" height="40"/>
+    <rect x="538" y="392" width="12" height="40"/><rect x="582" y="392" width="12" height="40"/>
+    <rect x="626" y="392" width="12" height="40"/><rect x="670" y="392" width="12" height="40"/>
+  </g>
+  <rect x="430" y="388" width="300" height="8" fill="#8f8a7a"/>
+  <rect y="432" width="800" height="68" fill="#8bb669"/>
+  <path d="M0 458 C200 446 500 470 800 452 L800 500 L0 500 Z" fill="#d6c9a4"/>
+
+  <!-- 임시 그림 표시 -->
+  <g>
+    <rect x="16" y="16" width="118" height="30" rx="15" fill="#16202e" opacity="0.55"/>
+    <text x="75" y="37" text-anchor="middle" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#ffffff">임시 그림</text>
+  </g>
+</svg>

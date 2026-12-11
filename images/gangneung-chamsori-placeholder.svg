@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="참소리축음기&amp;에디슨과학박물관 임시 그림: 나팔 달린 축음기와 전구가 있는 아늑한 전시실">
+  <title>참소리축음기&amp;에디슨과학박물관 (임시 그림)</title>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5e6cf"/>
+      <stop offset="1" stop-color="#e9cfa8"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c969"/>
+      <stop offset="0.5" stop-color="#d49a2c"/>
+      <stop offset="1" stop-color="#9a6a14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3b8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff3b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 벽과 바닥 -->
+  <rect width="800" height="500" fill="url(#wall)"/>
+  <rect y="400" width="800" height="100" fill="#8a5a36"/>
+  <g stroke="#6f4528" stroke-width="2" opacity="0.6">
+    <path d="M0 430 H800"/><path d="M0 465 H800"/>
+    <path d="M160 400 V430 M420 400 V430 M660 400 V430 M60 430 V465 M300 430 V465 M540 430 V465 M740 430 V465"/>
+  </g>
+
+  <!-- 벽 장식 띠 -->
+  <rect y="60" width="800" height="6" fill="#c9a574" opacity="0.7"/>
+
+  <!-- 에디슨 전구 (천장에서 늘어진 전구) -->
+  <g>
+    <line x1="150" y1="0" x2="150" y2="110" stroke="#4a3a2a" stroke-width="3"/>
+    <circle cx="150" cy="150" r="78" fill="url(#glow)"/>
+    <rect x="140" y="108" width="20" height="18" rx="3" fill="#4a3a2a"/>
+    <path d="M150 124 C122 124 112 150 126 172 C134 184 138 188 138 196 H162 C162 188 166 184 174 172 C188 150 178 124 150 124 Z" fill="#fff0b0" stroke="#d9a93a" stroke-width="3"/>
+    <path d="M140 196 V160 L146 148 L152 160 L158 148 L160 196" fill="none" stroke="#e08a1e" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 벽에 걸린 LP 음반 -->
+  <g>
+    <circle cx="620" cy="140" r="56" fill="#1d1d24"/>
+    <circle cx="620" cy="140" r="44" fill="none" stroke="#3a3a46" stroke-width="2"/>
+    <circle cx="620" cy="140" r="32" fill="none" stroke="#3a3a46" stroke-width="2"/>
+    <circle cx="620" cy="140" r="18" fill="#c0392b"/>
+    <circle cx="620" cy="140" r="4" fill="#f5e6cf"/>
+    <circle cx="720" cy="200" r="34" fill="#1d1d24"/>
+    <circle cx="720" cy="200" r="22" fill="none" stroke="#3a3a46" stroke-width="2"/>
+    <circle cx="720" cy="200" r="11" fill="#2d6fb5"/>
+  </g>
+
+  <!-- 탁자 -->
+  <rect x="250" y="330" width="360" height="18" rx="4" fill="#6f4528"/>
+  <rect x="270" y="348" width="16" height="70" fill="#5a3720"/>
+  <rect x="574" y="348" width="16" height="70" fill="#5a3720"/>
+
+  <!-- 축음기: 상자 + 턴테이블 + 나팔 -->
+  <rect x="330" y="290" width="200" height="42" rx="5" fill="#a56a3a"/>
+  <rect x="338" y="296" width="184" height="6" fill="#c98f58" opacity="0.8"/>
+  <ellipse cx="430" cy="290" rx="84" ry="14" fill="#2a2a30"/>
+  <ellipse cx="430" cy="287" rx="70" ry="10" fill="#1d1d24"/>
+  <circle cx="430" cy="287" r="5" fill="#c0392b"/>
+  <!-- 바늘 팔 -->
+  <path d="M500 270 L452 284" stroke="#d49a2c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="504" cy="268" r="8" fill="#d49a2c"/>
+  <!-- 나팔 -->
+  <path d="M508 268 C548 240 560 200 562 150 C584 120 640 120 664 168 C676 230 612 290 530 290 Z" fill="url(#horn)" stroke="#8a5a10" stroke-width="3"/>
+  <ellipse cx="612" cy="142" rx="40" ry="62" transform="rotate(-18 612 142)" fill="#4a2e0c" opacity="0.9"/>
+  <ellipse cx="610" cy="140" rx="30" ry="48" transform="rotate(-18 610 140)" fill="#2a1a06"/>
+  <path d="M572 120 C586 108 604 104 622 108" fill="none" stroke="#fff3b8" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
+
+  <!-- 음표 -->
+  <g fill="#8a5a36" opacity="0.8">
+    <path d="M690 250 v-46 l30 -8 v44" fill="none" stroke="#8a5a36" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="682" cy="252" rx="10" ry="7"/><ellipse cx="712" cy="244" rx="10" ry="7"/>
+    <path d="M230 270 v-34" fill="none" stroke="#8a5a36" stroke-width="4"/>
+    <ellipse cx="221" cy="272" rx="9" ry="6.5"/>
+    <path d="M230 236 q16 4 14 22" fill="none" stroke="#8a5a36" stroke-width="4"/>
+  </g>
+
+  <!-- 임시 그림 표시 -->
+  <g>
+    <rect x="16" y="16" width="118" height="30" rx="15" fill="#16202e" opacity="0.55"/>
+    <text x="75" y="37" text-anchor="middle" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#ffffff">임시 그림</text>
+  </g>
+</svg>

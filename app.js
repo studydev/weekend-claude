@@ -55,10 +55,10 @@
 
   // 위키미디어 사진이면 그 사진의 설명 페이지(저작자·사용 조건)를 가리키는 주소를 돌려줍니다.
   function photoPageUrl(src) {
-    var m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/(commons|ko)\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//.exec(src);
+    var m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/(commons|ko|en)\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//.exec(src);
     if (!m) return null;
-    return "https://" + (m[1] === "commons" ? "commons.wikimedia.org" : "ko.wikipedia.org") +
-      "/wiki/File:" + m[2];
+    var host = m[1] === "commons" ? "commons.wikimedia.org" : m[1] + ".wikipedia.org";
+    return "https://" + host + "/wiki/File:" + m[2];
   }
 
   function hasCoords(p) {
@@ -226,6 +226,8 @@
     li.className = "card";
 
     var photo = null;
+    var creditEl = null;     // 사진 아래 저작자 줄
+    var pa = null;           // '사진 정보' 링크 (아래 카드 하단에서 만듦)
     if (isImageSrc(place.image)) {
       photo = document.createElement("div");
       photo.className = "photo";
@@ -235,9 +237,20 @@
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
-      // 사진을 못 불러오면 사진 칸만 없애고 카드는 그대로 둡니다.
-      img.addEventListener("error", function () { photo.remove(); });
       photo.append(img);
+
+      if (typeof place.credit === "string" && place.credit.trim() !== "") {
+        creditEl = document.createElement("p");
+        creditEl.className = "credit";
+        creditEl.textContent = "사진: " + place.credit;
+      }
+
+      // 사진을 못 불러오면 사진·저작자 줄·'사진 정보' 링크를 함께 없애고 카드는 그대로 둡니다.
+      img.addEventListener("error", function () {
+        photo.remove();
+        if (creditEl) creditEl.remove();
+        if (pa) pa.remove();
+      });
     }
 
     var head = document.createElement("div");
@@ -292,7 +305,7 @@
 
     var pageUrl = photo ? photoPageUrl(place.image) : null;
     if (pageUrl) {
-      var pa = document.createElement("a");
+      pa = document.createElement("a");
       pa.href = pageUrl;
       pa.target = "_blank";
       pa.rel = "noopener noreferrer";
@@ -302,6 +315,7 @@
     }
 
     if (photo) li.append(photo);
+    if (creditEl) li.append(creditEl);
     li.append(head, tags, desc, foot);
     return li;
   }

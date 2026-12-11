@@ -192,6 +192,14 @@ main { padding-block: 28px 12px; }
   height: 100%;
   object-fit: cover;
 }
+/* 사진 저작자·라이선스: 사진 바로 아래에 작게 */
+.credit {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
 .card.is-active {
   border-color: var(--blue);
   box-shadow: 0 0 0 3px var(--blue-ring);
