@@ -1,0 +1,149 @@
+:root {
+  --blue: #1a5fd0;
+  --blue-dark: #124aa8;
+  --blue-soft: #e8f0fc;
+  --ink: #16202e;
+  --muted: #55627a;
+  --line: #d6dfee;
+  --bg: #f5f8fd;
+  --card: #ffffff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+.wrap {
+  width: min(960px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* 맨 위 소개 영역 */
+.hero {
+  background: var(--blue);
+  color: #fff;
+  padding: 36px 0 40px;
+}
+.app-name {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 38px);
+  line-height: 1.25;
+}
+.hint {
+  margin: 10px 0 0;
+  font-size: 16px;
+  opacity: 0.92;
+}
+
+main { padding-block: 28px 12px; }
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* 지역 버튼 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.chip {
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.chip small {
+  font-weight: 500;
+  opacity: 0.85;
+  margin-left: 4px;
+}
+.chip:hover { background: var(--blue-soft); }
+.chip[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+.chip:focus-visible,
+.card a:focus-visible {
+  outline: 3px solid #7fb0ff;
+  outline-offset: 2px;
+}
+
+/* 안내 문구 */
+.status {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-weight: 600;
+}
+.status:empty { display: none; }
+.status.error { background: #fdecec; color: #a12727; }
+
+/* 카드 */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card h3 { margin: 0; font-size: 20px; }
+.kind {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.desc { margin: 0; color: var(--ink); }
+.card a {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  color: var(--blue);
+  word-break: break-all;
+}
+
+.footer {
+  padding-block: 24px 40px;
+  font-size: 13px;
+  color: var(--muted);
+}
