@@ -44,6 +44,21 @@
     }
   }
 
+  // 사진 주소는 https 주소이거나 images/ 폴더 안의 파일일 때만 씁니다 (그 밖의 값은 무시).
+  function isImageSrc(value) {
+    if (typeof value !== "string") return false;
+    if (/^images\/[A-Za-z0-9._-]+$/.test(value)) return true;
+    try { return new URL(value).protocol === "https:"; } catch (e) { return false; }
+  }
+
+  // 위키미디어 사진이면 그 사진의 설명 페이지(저작자·사용 조건)를 가리키는 주소를 돌려줍니다.
+  function photoPageUrl(src) {
+    var m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/(commons|ko)\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//.exec(src);
+    if (!m) return null;
+    return "https://" + (m[1] === "commons" ? "commons.wikimedia.org" : "ko.wikipedia.org") +
+      "/wiki/File:" + m[2];
+  }
+
   function hasCoords(p) {
     return typeof p.lat === "number" && typeof p.lng === "number" &&
       isFinite(p.lat) && isFinite(p.lng) &&
@@ -194,6 +209,21 @@
     var li = document.createElement("li");
     li.className = "card";
 
+    var photo = null;
+    if (isImageSrc(place.image)) {
+      photo = document.createElement("div");
+      photo.className = "photo";
+      var img = document.createElement("img");
+      img.src = place.image;
+      img.alt = place.image.indexOf("images/") === 0 ? place.name + " 임시 그림" : place.name + " 사진";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      // 사진을 못 불러오면 사진 칸만 없애고 카드는 그대로 둡니다.
+      img.addEventListener("error", function () { photo.remove(); });
+      photo.append(img);
+    }
+
     var head = document.createElement("div");
     head.className = "card-head";
     var num = document.createElement("span");
@@ -235,6 +265,18 @@
       foot.append(a);
     }
 
+    var pageUrl = photo ? photoPageUrl(place.image) : null;
+    if (pageUrl) {
+      var pa = document.createElement("a");
+      pa.href = pageUrl;
+      pa.target = "_blank";
+      pa.rel = "noopener noreferrer";
+      pa.textContent = "사진 정보";
+      pa.setAttribute("aria-label", place.name + " 사진의 저작자·사용 조건 보기 (새 탭)");
+      foot.append(pa);
+    }
+
+    if (photo) li.append(photo);
     li.append(head, kind, desc, foot);
     return li;
   }
