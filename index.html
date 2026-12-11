@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a5fd0">
   <title>주말 나들이</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +14,7 @@
     <div class="wrap">
       <p class="app-name">주말 나들이</p>
       <h1>여행 가실래요?</h1>
-      <p class="hint">지역을 고르면 갈 만한 곳을 보여 드려요.</p>
+      <p class="hint">지역을 고르면 갈 만한 곳을 카드와 지도로 보여 드려요.</p>
     </div>
   </header>
 
@@ -22,17 +24,29 @@
       <div id="regions" class="chips" role="group" aria-labelledby="region-label"></div>
     </section>
 
-    <section aria-labelledby="result-title">
-      <h2 id="result-title" class="section-title">갈 만한 곳</h2>
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-      <ul id="cards" class="cards"></ul>
-    </section>
+    <div id="layout" class="layout">
+      <section class="list" aria-labelledby="result-title">
+        <h2 id="result-title" class="section-title">갈 만한 곳</h2>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <p id="map-fail" class="map-fail" hidden>지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요. 카드는 그대로 볼 수 있어요.</p>
+        <ul id="cards" class="cards"></ul>
+      </section>
+
+      <section id="map-wrap" class="map-wrap" aria-label="지도">
+        <div class="map-box">
+          <div id="map" role="region" aria-label="장소 위치 지도"></div>
+        </div>
+        <p id="map-note" class="map-note"></p>
+      </section>
+    </div>
   </main>
 
   <footer class="wrap footer">
     <p>장소 정보는 각 카드의 출처에서 확인할 수 있어요. 영업시간·요금은 방문 전에 꼭 확인하세요.</p>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,22 +1,37 @@
-// 주말 나들이 — 지역을 고르면 data/places.json 의 장소를 카드로 보여 줍니다.
+// 주말 나들이 — 지역을 고르면 data/places.json 의 장소를 카드와 지도로 보여 줍니다.
 (function () {
   "use strict";
+
+  var KOREA_VIEW = { center: [36.3, 127.9], zoom: 7 };
 
   var regionsEl = document.getElementById("regions");
   var statusEl = document.getElementById("status");
   var cardsEl = document.getElementById("cards");
   var resultTitleEl = document.getElementById("result-title");
+  var layoutEl = document.getElementById("layout");
+  var mapWrapEl = document.getElementById("map-wrap");
+  var mapEl = document.getElementById("map");
+  var mapNoteEl = document.getElementById("map-note");
+  var mapFailEl = document.getElementById("map-fail");
 
   var data = null;
-  var selected = null;
+  var selected = null;       // 선택한 지역 (없으면 null)
+  var currentPlaces = [];    // 지금 카드로 보여 주는 장소들 (카드 번호 = 인덱스 + 1)
+  var map = null;
+  var markerLayer = null;
+  var markers = [];          // currentPlaces 와 같은 순서 (좌표가 없으면 null)
+  var activeIndex = -1;
+  var tileFailed = false;
 
+  // ───── 작은 도구들 ─────
   function showStatus(message, isError) {
     statusEl.textContent = message;
     statusEl.className = "status" + (isError ? " error" : "");
   }
 
-  function countFor(region) {
-    return data.places.filter(function (p) { return p.region === region; }).length;
+  function scrollBehavior() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto" : "smooth";
   }
 
   function isHttpUrl(value) {
@@ -28,12 +43,160 @@
     }
   }
 
-  function buildCard(place) {
+  function hasCoords(p) {
+    return typeof p.lat === "number" && typeof p.lng === "number" &&
+      isFinite(p.lat) && isFinite(p.lng) &&
+      Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
+  }
+
+  function countFor(region) {
+    return data.places.filter(function (p) { return p.region === region; }).length;
+  }
+
+  // ───── 지도 ─────
+  function setNote(text) {
+    mapNoteEl.textContent = tileFailed
+      ? "지도 이미지를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."
+      : text;
+  }
+
+  function initMap() {
+    if (!window.L) {
+      // 지도 라이브러리를 못 불러와도 카드는 그대로 동작합니다.
+      mapWrapEl.hidden = true;
+      mapFailEl.hidden = false;
+      layoutEl.style.gridTemplateColumns = "minmax(0, 1fr)";
+      return;
+    }
+    map = L.map(mapEl, { scrollWheelZoom: false })
+      .setView(KOREA_VIEW.center, KOREA_VIEW.zoom);
+
+    var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    tiles.on("tileerror", function () {
+      if (!tileFailed) { tileFailed = true; setNote(""); }
+    });
+    tiles.on("tileload", function () {
+      if (tileFailed) { tileFailed = false; renderMapNote(); }
+    });
+
+    markerLayer = L.layerGroup().addTo(map);
+  }
+
+  // label 이 "" 이면 작은 점, 숫자면 번호 핀 (카드 번호와 같은 모양)
+  function pinIcon(label) {
+    return L.divIcon({
+      className: "pin" + (label === "" ? " pin-dot" : ""),
+      html: "<span>" + label + "</span>",
+      iconSize: label === "" ? [16, 16] : [34, 34],
+      iconAnchor: label === "" ? [8, 8] : [17, 17]
+    });
+  }
+
+  function popupContent(place) {
+    var box = document.createElement("div");
+    var name = document.createElement("strong");
+    name.textContent = place.name;
+    var kind = document.createElement("span");
+    kind.textContent = " · " + place.kind;
+    box.append(name, kind);
+    return box;
+  }
+
+  function renderMapNote() {
+    if (!map) return;
+    if (!selected) {
+      setNote("점을 누르면 그 지역의 장소를 볼 수 있어요. 핀 위치는 대략적인 위치예요.");
+      return;
+    }
+    if (currentPlaces.length === 0) { setNote(""); return; }
+    var missing = currentPlaces.some(function (p) { return !hasCoords(p); });
+    setNote("핀 번호는 카드 번호와 같아요. 핀 위치는 대략적인 위치예요." +
+      (missing ? " 일부 장소는 아직 위치 정보가 없어요." : ""));
+  }
+
+  function renderMap() {
+    if (!map) return;
+    markerLayer.clearLayers();
+    markers = [];
+    activeIndex = -1;
+    var points = [];
+
+    if (!selected) {
+      // 지역을 고르기 전: 모든 장소를 작은 점으로 보여 주고, 누르면 그 지역으로 이동
+      data.places.forEach(function (p) {
+        if (!hasCoords(p)) return;
+        var m = L.marker([p.lat, p.lng], { icon: pinIcon(""), title: p.name, alt: p.name });
+        m.on("click", function () { select(p.region, p.name); });
+        m.addTo(markerLayer);
+        points.push([p.lat, p.lng]);
+      });
+    } else {
+      currentPlaces.forEach(function (p, i) {
+        if (!hasCoords(p)) { markers.push(null); return; }
+        var m = L.marker([p.lat, p.lng], { icon: pinIcon(String(i + 1)), title: p.name, alt: p.name });
+        m.bindPopup(popupContent(p));
+        m.on("click", function () { setActive(i, false); });
+        m.addTo(markerLayer);
+        markers.push(m);
+        points.push([p.lat, p.lng]);
+      });
+    }
+
+    if (points.length > 1) {
+      map.fitBounds(points, { padding: [40, 40], maxZoom: selected ? 14 : 8 });
+    } else if (points.length === 1) {
+      map.setView(points[0], 14);
+    } else {
+      map.setView(KOREA_VIEW.center, KOREA_VIEW.zoom);
+    }
+    renderMapNote();
+  }
+
+  // 카드와 핀을 함께 강조합니다. pan=true 면 지도가 그 핀으로 이동합니다.
+  function mark(i, on) {
+    var card = cardsEl.children[i];
+    if (card) card.classList.toggle("is-active", on);
+    var m = markers[i];
+    if (m) {
+      var el = m.getElement();
+      if (el) el.classList.toggle("is-active", on);
+      m.setZIndexOffset(on ? 1000 : 0);
+    }
+  }
+
+  function setActive(i, pan) {
+    if (activeIndex >= 0) mark(activeIndex, false);
+    activeIndex = i;
+    if (i < 0) return;
+    mark(i, true);
+
+    var m = markers[i];
+    if (pan && m && map) {
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 14));
+      m.openPopup();
+      mapWrapEl.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    } else if (!pan && cardsEl.children[i]) {
+      cardsEl.children[i].scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
+  }
+
+  // ───── 카드 ─────
+  function buildCard(place, index) {
     var li = document.createElement("li");
     li.className = "card";
 
+    var head = document.createElement("div");
+    head.className = "card-head";
+    var num = document.createElement("span");
+    num.className = "num";
+    num.setAttribute("aria-hidden", "true");
+    num.textContent = String(index + 1);
     var h3 = document.createElement("h3");
     h3.textContent = place.name;
+    head.append(num, h3);
 
     var kind = document.createElement("span");
     kind.className = "kind";
@@ -43,20 +206,56 @@
     desc.className = "desc";
     desc.textContent = place.desc;
 
-    li.append(h3, kind, desc);
+    var foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    if (map && hasCoords(place)) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "map-btn";
+      btn.textContent = "지도에서 보기";
+      btn.setAttribute("aria-label", place.name + " 지도에서 보기");
+      btn.addEventListener("click", function () { setActive(index, true); });
+      foot.append(btn);
+    }
 
     if (isHttpUrl(place.source)) {
       var a = document.createElement("a");
       a.href = place.source;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = "출처 보기 · " + new URL(place.source).hostname;
+      a.textContent = "출처 · " + new URL(place.source).hostname;
       a.setAttribute("aria-label", place.name + " 출처 보기 (새 탭)");
-      li.append(a);
+      foot.append(a);
     }
+
+    li.append(head, kind, desc, foot);
     return li;
   }
 
+  function renderCards() {
+    cardsEl.textContent = "";
+    currentPlaces = [];
+
+    if (!selected) {
+      resultTitleEl.textContent = "갈 만한 곳";
+      showStatus("위에서 지역을 골라 보세요.", false);
+      return;
+    }
+
+    resultTitleEl.textContent = selected + "에서 갈 만한 곳";
+    currentPlaces = data.places.filter(function (p) { return p.region === selected; });
+
+    if (currentPlaces.length === 0) {
+      showStatus(selected + " 장소는 아직 준비 중이에요. 조금만 기다려 주세요!", false);
+      return;
+    }
+
+    showStatus(selected + "에서 " + currentPlaces.length + "곳을 찾았어요.", false);
+    currentPlaces.forEach(function (p, i) { cardsEl.append(buildCard(p, i)); });
+  }
+
+  // ───── 지역 버튼 ─────
   // 버튼은 한 번만 만들고, 이후에는 선택 표시만 바꿉니다 (키보드 포커스 유지).
   function buildChips() {
     regionsEl.textContent = "";
@@ -83,32 +282,21 @@
     });
   }
 
-  function renderCards() {
-    cardsEl.textContent = "";
-
-    if (!selected) {
-      resultTitleEl.textContent = "갈 만한 곳";
-      showStatus("위에서 지역을 골라 보세요.", false);
-      return;
-    }
-
-    resultTitleEl.textContent = selected + "에서 갈 만한 곳";
-    var places = data.places.filter(function (p) { return p.region === selected; });
-
-    if (places.length === 0) {
-      showStatus(selected + " 장소는 아직 준비 중이에요. 조금만 기다려 주세요!", false);
-      return;
-    }
-
-    showStatus(selected + "에서 " + places.length + "곳을 찾았어요.", false);
-    places.forEach(function (p) { cardsEl.append(buildCard(p)); });
-  }
-
-  function select(region) {
-    selected = region;
-    history.replaceState(null, "", "#" + encodeURIComponent(region));
+  // ───── 선택 / 주소 ─────
+  function refresh() {
     updateChips();
     renderCards();
+    renderMap();
+  }
+
+  function select(region, placeName) {
+    selected = region;
+    history.replaceState(null, "", "#" + encodeURIComponent(region));
+    refresh();
+    if (placeName) {
+      var i = currentPlaces.findIndex(function (p) { return p.name === placeName; });
+      if (i >= 0) setActive(i, true);
+    }
   }
 
   function regionFromHash() {
@@ -132,16 +320,15 @@
       .then(function (json) {
         if (!isValid(json)) throw new Error("형식 오류");
         data = json;
+        initMap();
         selected = regionFromHash();
         buildChips();
-        updateChips();
-        renderCards();
+        refresh();
 
         // 주소의 #지역 이 바뀌면(뒤로 가기, 링크 공유 등) 화면도 따라갑니다.
         window.addEventListener("hashchange", function () {
           selected = regionFromHash();
-          updateChips();
-          renderCards();
+          refresh();
         });
       })
       .catch(function () {

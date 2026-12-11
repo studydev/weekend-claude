@@ -1,11 +1,18 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주도"],
+  "regions": [
+    "서울",
+    "부산",
+    "강릉",
+    "제주도"
+  ],
   "places": [
     {
       "region": "서울",
       "name": "경복궁",
       "desc": "서울 도심에 있는 조선 시대 왕궁",
       "kind": "궁궐",
+      "lat": 37.5796,
+      "lng": 126.977,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194514"
     },
     {
@@ -13,6 +20,8 @@
       "name": "북촌한옥마을",
       "desc": "한옥이 모여 있는 서울 도심의 옛 주거 마을",
       "kind": "마을",
+      "lat": 37.5826,
+      "lng": 126.983,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194514"
     },
     {
@@ -20,6 +29,8 @@
       "name": "남산서울타워",
       "desc": "남산 위에서 서울을 내려다보는 전망 타워",
       "kind": "전망대",
+      "lat": 37.5512,
+      "lng": 126.9882,
       "source": "https://english.seoul.go.kr/from-k-culture-to-k-hiking-foreign-tourists-venture-beyond-seouls-top-attractions/"
     },
     {
@@ -27,6 +38,8 @@
       "name": "북한산",
       "desc": "서울 북쪽의 대표 등산 국립공원",
       "kind": "산",
+      "lat": 37.659,
+      "lng": 126.9772,
       "source": "https://english.seoul.go.kr/from-k-culture-to-k-hiking-foreign-tourists-venture-beyond-seouls-top-attractions/"
     },
     {
@@ -34,6 +47,8 @@
       "name": "국립중앙박물관",
       "desc": "시대별 전시관을 갖춘 용산의 국립박물관",
       "kind": "박물관",
+      "lat": 37.5239,
+      "lng": 126.9803,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
     },
     {
@@ -41,6 +56,8 @@
       "name": "해운대해수욕장",
       "desc": "부산을 대표하는 넓은 백사장 해변",
       "kind": "해변",
+      "lat": 35.1587,
+      "lng": 129.1604,
       "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=1409&lang_cd=en"
     },
     {
@@ -48,6 +65,8 @@
       "name": "광안리해수욕장",
       "desc": "광안대교 야경이 아름다운 도심 해변",
       "kind": "해변",
+      "lat": 35.1532,
+      "lng": 129.1186,
       "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302011001000&uc_seq=319&lang_cd=en"
     },
     {
@@ -55,6 +74,8 @@
       "name": "감천문화마을",
       "desc": "피란민 마을에서 벽화 명소가 된 언덕 마을",
       "kind": "마을",
+      "lat": 35.0976,
+      "lng": 129.0106,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=929&dataSetId=262&vcontsId=250067"
     },
     {
@@ -62,6 +83,8 @@
       "name": "해동용궁사",
       "desc": "바닷가 절벽 위에 세워진 사찰",
       "kind": "사찰",
+      "lat": 35.1884,
+      "lng": 129.2233,
       "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302011001000&uc_seq=319&lang_cd=en"
     },
     {
@@ -69,6 +92,8 @@
       "name": "태종대",
       "desc": "영도 남쪽 끝 절벽 위 바다 전망 공원",
       "kind": "공원",
+      "lat": 35.0514,
+      "lng": 129.087,
       "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=1409&lang_cd=en"
     },
     {
@@ -76,6 +101,8 @@
       "name": "경포해변",
       "desc": "동해안에서 가장 큰 해변",
       "kind": "해변",
+      "lat": 37.8056,
+      "lng": 128.9083,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475"
     },
     {
@@ -83,6 +110,8 @@
       "name": "안목해변",
       "desc": "커피거리로 유명한 강릉 바닷가",
       "kind": "해변",
+      "lat": 37.7716,
+      "lng": 128.9475,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475"
     },
     {
@@ -90,6 +119,8 @@
       "name": "오죽헌",
       "desc": "신사임당과 율곡 이이가 태어난 고택",
       "kind": "고택",
+      "lat": 37.7792,
+      "lng": 128.8786,
       "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/locIntrdnList.do?vcontsId=110823&menuSn=351"
     },
     {
@@ -97,6 +128,8 @@
       "name": "정동진",
       "desc": "바다와 가장 가까운 기차역이 있는 일출 명소",
       "kind": "해변",
+      "lat": 37.6892,
+      "lng": 129.0343,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=53288"
     }
   ]
