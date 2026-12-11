@@ -3,6 +3,7 @@
     "서울",
     "부산",
     "강릉",
+    "시흥",
     "제주도"
   ],
   "places": [
@@ -131,6 +132,51 @@
       "lat": 37.6892,
       "lng": 129.0343,
       "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=53288"
+    },
+    {
+      "region": "시흥",
+      "name": "시흥갯골생태공원",
+      "desc": "옛 염전의 정취를 간직한 갯골 습지",
+      "kind": "습지",
+      "lat": 37.3921,
+      "lng": 126.7798,
+      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6943/"
+    },
+    {
+      "region": "시흥",
+      "name": "오이도",
+      "desc": "빨간 등대와 갯벌, 붉은 노을로 유명한 섬",
+      "kind": "섬",
+      "lat": 37.3456,
+      "lng": 126.6875,
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94405"
+    },
+    {
+      "region": "시흥",
+      "name": "월곶포구",
+      "desc": "어선이 싱싱한 생선을 들여오는 서해 포구",
+      "kind": "포구",
+      "lat": 37.3886,
+      "lng": 126.739,
+      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6916/"
+    },
+    {
+      "region": "시흥",
+      "name": "소래산",
+      "desc": "마애보살입상과 서해 조망이 있는 299m 산",
+      "kind": "산",
+      "lat": 37.4521,
+      "lng": 126.7721,
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=188646"
+    },
+    {
+      "region": "시흥",
+      "name": "연꽃테마파크",
+      "desc": "관곡지 연꽃을 가꾼 시흥의 연꽃 공원",
+      "kind": "공원",
+      "lat": 37.4024,
+      "lng": 126.8071,
+      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6933/"
     }
   ]
 }
