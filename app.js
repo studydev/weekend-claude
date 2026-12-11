@@ -13,8 +13,10 @@
   var mapEl = document.getElementById("map");
   var mapNoteEl = document.getElementById("map-note");
   var mapFailEl = document.getElementById("map-fail");
+  var indoorBtn = document.getElementById("indoor-btn");
 
   var data = null;
+  var indoorOnly = false;    // '실내만' 버튼이 켜져 있으면 true
   var selected = null;       // 선택한 지역 (없으면 null)
   var currentPlaces = [];    // 지금 카드로 보여 주는 장소들 (카드 번호 = 인덱스 + 1)
   var map = null;
@@ -65,7 +67,21 @@
       Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
   }
 
+  // indoor 가 정확히 true 인 장소만 실내로 칩니다 (값이 없거나 애매하면 실외).
+  function isIndoor(p) { return p.indoor === true; }
+
+  // '실내만'이 켜져 있으면 실내 장소만 보여 줍니다.
+  function isShown(p) { return !indoorOnly || isIndoor(p); }
+
+  function placesOf(region) {
+    return data.places.filter(function (p) { return p.region === region && isShown(p); });
+  }
+
   function countFor(region) {
+    return placesOf(region).length;
+  }
+
+  function totalFor(region) {
     return data.places.filter(function (p) { return p.region === region; }).length;
   }
 
@@ -148,7 +164,7 @@
     if (!selected) {
       // 지역을 고르기 전: 모든 장소를 작은 점으로 보여 주고, 누르면 그 지역으로 이동
       data.places.forEach(function (p) {
-        if (!hasCoords(p)) return;
+        if (!hasCoords(p) || !isShown(p)) return;
         var m = L.marker([p.lat, p.lng], { icon: pinIcon(""), title: p.name, alt: p.name });
         m.on("click", function () { select(p.region, p.name); });
         m.addTo(markerLayer);
@@ -234,9 +250,18 @@
     h3.textContent = place.name;
     head.append(num, h3);
 
+    var tags = document.createElement("div");
+    tags.className = "card-tags";
     var kind = document.createElement("span");
     kind.className = "kind";
     kind.textContent = place.kind;
+    tags.append(kind);
+    if (isIndoor(place)) {
+      var inTag = document.createElement("span");
+      inTag.className = "kind is-indoor";
+      inTag.textContent = "실내";
+      tags.append(inTag);
+    }
 
     var desc = document.createElement("p");
     desc.className = "desc";
@@ -277,7 +302,7 @@
     }
 
     if (photo) li.append(photo);
-    li.append(head, kind, desc, foot);
+    li.append(head, tags, desc, foot);
     return li;
   }
 
@@ -292,23 +317,34 @@
     }
 
     resultTitleEl.textContent = selected + "에서 갈 만한 곳";
-    currentPlaces = data.places.filter(function (p) { return p.region === selected; });
+    currentPlaces = placesOf(selected);
 
     if (currentPlaces.length === 0) {
-      showStatus(selected + " 장소는 아직 준비 중이에요. 조금만 기다려 주세요!", false);
+      var total = totalFor(selected);
+      if (indoorOnly && total > 0) {
+        showStatus(selected + "에는 실내 장소가 아직 없어요. '실내만'을 끄면 " +
+          total + "곳을 볼 수 있어요.", false);
+      } else {
+        showStatus(selected + " 장소는 아직 준비 중이에요. 조금만 기다려 주세요!", false);
+      }
       return;
     }
 
-    showStatus(selected + "에서 " + currentPlaces.length + "곳을 찾았어요.", false);
+    showStatus(selected + "에서 " + (indoorOnly ? "실내 " : "") + currentPlaces.length + "곳을 찾았어요.", false);
     currentPlaces.forEach(function (p, i) { cardsEl.append(buildCard(p, i)); });
   }
 
   // ───── 지역 버튼 ─────
   // 버튼은 한 번만 만들고, 이후에는 선택 표시만 바꿉니다 (키보드 포커스 유지).
+  function chipLabel(region) {
+    var n = countFor(region);
+    if (n > 0) return n + "곳";
+    return indoorOnly && totalFor(region) > 0 ? "없음" : "준비 중";
+  }
+
   function buildChips() {
     regionsEl.textContent = "";
     data.regions.forEach(function (region) {
-      var n = countFor(region);
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip";
@@ -316,7 +352,7 @@
       btn.append(document.createTextNode(region));
 
       var small = document.createElement("small");
-      small.textContent = n > 0 ? n + "곳" : "준비 중";
+      small.textContent = chipLabel(region);
       btn.append(small);
 
       btn.addEventListener("click", function () { select(region); });
@@ -327,7 +363,10 @@
   function updateChips() {
     Array.prototype.forEach.call(regionsEl.children, function (btn) {
       btn.setAttribute("aria-pressed", String(btn.dataset.region === selected));
+      var small = btn.querySelector("small");
+      if (small) small.textContent = chipLabel(btn.dataset.region);
     });
+    indoorBtn.setAttribute("aria-pressed", String(indoorOnly));
   }
 
   // ───── 선택 / 주소 ─────
@@ -372,6 +411,11 @@
         selected = regionFromHash();
         buildChips();
         refresh();
+
+        indoorBtn.addEventListener("click", function () {
+          indoorOnly = !indoorOnly;
+          refresh();
+        });
 
         // 주소의 #지역 이 바뀌면(뒤로 가기, 링크 공유 등) 화면도 따라갑니다.
         window.addEventListener("hashchange", function () {
