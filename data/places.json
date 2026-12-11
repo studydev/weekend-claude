@@ -15,7 +15,8 @@
       "indoor": false,
       "lat": 37.5796,
       "lng": 126.977,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194514"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194514",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg/500px-%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg"
     },
     {
       "region": "서울",
@@ -25,7 +26,8 @@
       "indoor": false,
       "lat": 37.5826,
       "lng": 126.983,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194514"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194514",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_15.jpg/500px-Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_15.jpg"
     },
     {
       "region": "서울",
@@ -35,7 +37,8 @@
       "indoor": false,
       "lat": 37.5512,
       "lng": 126.9882,
-      "source": "https://english.seoul.go.kr/from-k-culture-to-k-hiking-foreign-tourists-venture-beyond-seouls-top-attractions/"
+      "source": "https://english.seoul.go.kr/from-k-culture-to-k-hiking-foreign-tourists-venture-beyond-seouls-top-attractions/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Seoul_Tower_%284394893276%29.jpg/500px-Seoul_Tower_%284394893276%29.jpg"
     },
     {
       "region": "서울",
@@ -45,7 +48,8 @@
       "indoor": false,
       "lat": 37.659,
       "lng": 126.9772,
-      "source": "https://english.seoul.go.kr/from-k-culture-to-k-hiking-foreign-tourists-venture-beyond-seouls-top-attractions/"
+      "source": "https://english.seoul.go.kr/from-k-culture-to-k-hiking-foreign-tourists-venture-beyond-seouls-top-attractions/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Insoo_peak.jpg/500px-Insoo_peak.jpg"
     },
     {
       "region": "서울",
@@ -55,7 +59,8 @@
       "indoor": true,
       "lat": 37.5239,
       "lng": 126.9803,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=83891",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg/500px-National_Museum_of_Korea%2C_Seoul_%282%29_%2840236586235%29.jpg"
     },
     {
       "region": "부산",
@@ -65,7 +70,8 @@
       "indoor": false,
       "lat": 35.1587,
       "lng": 129.1604,
-      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=1409&lang_cd=en"
+      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=1409&lang_cd=en",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Haeundae_Beach_in_Busan.jpg/500px-Haeundae_Beach_in_Busan.jpg"
     },
     {
       "region": "부산",
@@ -75,7 +81,8 @@
       "indoor": false,
       "lat": 35.1532,
       "lng": 129.1186,
-      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302011001000&uc_seq=319&lang_cd=en"
+      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302011001000&uc_seq=319&lang_cd=en",
+      "image": "https://upload.wikimedia.org/wikipedia/ko/thumb/b/b9/P080713002.jpg/500px-P080713002.jpg"
     },
     {
       "region": "부산",
@@ -85,7 +92,8 @@
       "indoor": false,
       "lat": 35.0976,
       "lng": 129.0106,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=929&dataSetId=262&vcontsId=250067"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=929&dataSetId=262&vcontsId=250067",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Gamcheon_Colored_Houses%2C_Busan%2C_Korea.jpg/500px-Gamcheon_Colored_Houses%2C_Busan%2C_Korea.jpg"
     },
     {
       "region": "부산",
@@ -95,7 +103,8 @@
       "indoor": false,
       "lat": 35.1884,
       "lng": 129.2233,
-      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302011001000&uc_seq=319&lang_cd=en"
+      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302011001000&uc_seq=319&lang_cd=en",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC_%EC%82%AC%EC%B0%B0_%EC%A0%84%EA%B2%BD.jpg/500px-%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC_%EC%82%AC%EC%B0%B0_%EC%A0%84%EA%B2%BD.jpg"
     },
     {
       "region": "부산",
@@ -105,7 +114,8 @@
       "indoor": false,
       "lat": 35.0514,
       "lng": 129.087,
-      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=1409&lang_cd=en"
+      "source": "https://www.visitbusan.net/en/index.do?menuCd=DOM_000000302002001000&uc_seq=1409&lang_cd=en",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Korea-Busan-Taejongdae-03.jpg/500px-Korea-Busan-Taejongdae-03.jpg"
     },
     {
       "region": "강릉",
@@ -115,7 +125,8 @@
       "indoor": false,
       "lat": 37.8056,
       "lng": 128.9083,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg/500px-%EA%B2%BD%ED%8F%AC%ED%95%B4%EB%B3%80.jpg"
     },
     {
       "region": "강릉",
@@ -125,7 +136,8 @@
       "indoor": false,
       "lat": 37.7716,
       "lng": 128.9475,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80%2C_AM_%EB%A3%A8%ED%94%84%ED%83%91%EC%97%90%EC%84%9C_%EB%B3%B8_%ED%92%8D%EA%B2%BD.jpg/500px-%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80%2C_AM_%EB%A3%A8%ED%94%84%ED%83%91%EC%97%90%EC%84%9C_%EB%B3%B8_%ED%92%8D%EA%B2%BD.jpg"
     },
     {
       "region": "강릉",
@@ -135,7 +147,8 @@
       "indoor": false,
       "lat": 37.7792,
       "lng": 128.8786,
-      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/locIntrdnList.do?vcontsId=110823&menuSn=351"
+      "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/locIntrdnList.do?vcontsId=110823&menuSn=351",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ojukheon_sarangchae.jpg/500px-Ojukheon_sarangchae.jpg"
     },
     {
       "region": "강릉",
@@ -145,7 +158,8 @@
       "indoor": false,
       "lat": 37.6892,
       "lng": 129.0343,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=53288"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=53288",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Jeongdongjin_Station_20160804_145225.jpg/500px-Jeongdongjin_Station_20160804_145225.jpg"
     },
     {
       "region": "시흥",
@@ -155,7 +169,8 @@
       "indoor": false,
       "lat": 37.3921,
       "lng": 126.7798,
-      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6943/"
+      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6943/",
+      "image": "images/siheung-gaetgol-placeholder.svg"
     },
     {
       "region": "시흥",
@@ -165,7 +180,8 @@
       "indoor": false,
       "lat": 37.3456,
       "lng": 126.6875,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94405"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=94405",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Siheung_October_2014_39.JPG/500px-Siheung_October_2014_39.JPG"
     },
     {
       "region": "시흥",
@@ -175,7 +191,8 @@
       "indoor": false,
       "lat": 37.3886,
       "lng": 126.739,
-      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6916/"
+      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6916/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/View_of_Wolgot_from_Soraepogu.jpg/500px-View_of_Wolgot_from_Soraepogu.jpg"
     },
     {
       "region": "시흥",
@@ -185,7 +202,8 @@
       "indoor": false,
       "lat": 37.4521,
       "lng": 126.7721,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=188646"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=188646",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/%EC%8B%9C%ED%9D%A5_%EC%86%8C%EB%9E%98%EC%82%B0_%EB%A7%88%EC%95%A0%EB%B3%B4%EC%82%B4%EC%9E%85%EC%83%81.jpg/500px-%EC%8B%9C%ED%9D%A5_%EC%86%8C%EB%9E%98%EC%82%B0_%EB%A7%88%EC%95%A0%EB%B3%B4%EC%82%B4%EC%9E%85%EC%83%81.jpg"
     },
     {
       "region": "시흥",
@@ -195,7 +213,8 @@
       "indoor": false,
       "lat": 37.4024,
       "lng": 126.8071,
-      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6933/"
+      "source": "https://english.gg.go.kr/blog/recommended-travel-i/6933/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/%ED%96%A5%ED%86%A0%EC%9C%A0%EC%A0%81_%EA%B4%80%EA%B3%A1%EC%A7%80.jpg/500px-%ED%96%A5%ED%86%A0%EC%9C%A0%EC%A0%81_%EA%B4%80%EA%B3%A1%EC%A7%80.jpg"
     },
     {
       "region": "제주도",
@@ -205,7 +224,8 @@
       "indoor": false,
       "lat": 33.3617,
       "lng": 126.5292,
-      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011499"
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011499",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/KOCIS_Halla_Mountain_in_Jeju-do_%286387785543%29.jpg/500px-KOCIS_Halla_Mountain_in_Jeju-do_%286387785543%29.jpg"
     },
     {
       "region": "제주도",
@@ -215,7 +235,8 @@
       "indoor": false,
       "lat": 33.4589,
       "lng": 126.9408,
-      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713"
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89_%EC%B2%9C%EC%97%B0%EB%B3%B4%ED%98%B8%EA%B5%AC%EC%97%AD_2019%EB%85%84_%EC%B4%AC%EC%98%81%28%EC%B6%9C%EC%B2%98_%EB%AC%B8%ED%99%94%EC%9E%AC%EC%B2%AD_%EB%8C%80%EB%B3%80%EC%9D%B8%EC%8B%A4%29.jpg/500px-%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89_%EC%B2%9C%EC%97%B0%EB%B3%B4%ED%98%B8%EA%B5%AC%EC%97%AD_2019%EB%85%84_%EC%B4%AC%EC%98%81%28%EC%B6%9C%EC%B2%98_%EB%AC%B8%ED%99%94%EC%9E%AC%EC%B2%AD_%EB%8C%80%EB%B3%80%EC%9D%B8%EC%8B%A4%29.jpg"
     },
     {
       "region": "제주도",
@@ -225,7 +246,8 @@
       "indoor": false,
       "lat": 33.5073,
       "lng": 126.955,
-      "source": "https://www.visitjeju.net/en/detail/view?contentsid=CNTS_000000000021670"
+      "source": "https://www.visitjeju.net/en/detail/view?contentsid=CNTS_000000000021670",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Udo%2C_Jeju_Province%2C_South_Korea_07.jpg/500px-Udo%2C_Jeju_Province%2C_South_Korea_07.jpg"
     },
     {
       "region": "제주도",
@@ -235,7 +257,8 @@
       "indoor": false,
       "lat": 33.5283,
       "lng": 126.7701,
-      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011499"
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011499",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/%EB%A7%8C%EC%9E%A5%EA%B5%B4_%2824%29.jpg/500px-%EB%A7%8C%EC%9E%A5%EA%B5%B4_%2824%29.jpg"
     },
     {
       "region": "제주도",
@@ -245,7 +268,8 @@
       "indoor": false,
       "lat": 33.3951,
       "lng": 126.2403,
-      "source": "https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500697"
+      "source": "https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500697",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Hyeopjae.jpg/500px-Hyeopjae.jpg"
     },
     {
       "region": "제주도",
@@ -255,7 +279,8 @@
       "indoor": false,
       "lat": 33.5432,
       "lng": 126.6699,
-      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713"
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hamdeok_Beach_May_2026_04.jpg/500px-Hamdeok_Beach_May_2026_04.jpg"
     },
     {
       "region": "제주도",
@@ -265,7 +290,8 @@
       "indoor": false,
       "lat": 33.424,
       "lng": 126.9307,
-      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713"
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80.jpeg/500px-%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80.jpeg"
     },
     {
       "region": "제주도",
@@ -275,7 +301,8 @@
       "indoor": true,
       "lat": 33.5135,
       "lng": 126.5487,
-      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=105005"
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=105005",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Jeju_Island_20141129_10_%2815926202611%29.jpg/500px-Jeju_Island_20141129_10_%2815926202611%29.jpg"
     }
   ]
 }
