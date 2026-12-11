@@ -177,6 +177,78 @@
       "lat": 37.4024,
       "lng": 126.8071,
       "source": "https://english.gg.go.kr/blog/recommended-travel-i/6933/"
+    },
+    {
+      "region": "제주도",
+      "name": "한라산",
+      "desc": "제주 중앙에 솟은 한국에서 가장 높은 산",
+      "kind": "산",
+      "lat": 33.3617,
+      "lng": 126.5292,
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011499"
+    },
+    {
+      "region": "제주도",
+      "name": "성산일출봉",
+      "desc": "제주 동쪽 끝 바다 위로 솟은 화산 봉우리",
+      "kind": "화산",
+      "lat": 33.4589,
+      "lng": 126.9408,
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713"
+    },
+    {
+      "region": "제주도",
+      "name": "우도",
+      "desc": "하얀·검은 모래 해변이 있는 제주 동북쪽 섬",
+      "kind": "섬",
+      "lat": 33.5073,
+      "lng": 126.955,
+      "source": "https://www.visitjeju.net/en/detail/view?contentsid=CNTS_000000000021670"
+    },
+    {
+      "region": "제주도",
+      "name": "만장굴",
+      "desc": "약 7.4km 용암동굴, 끝에서 용암 기둥을 만나요",
+      "kind": "동굴",
+      "lat": 33.5283,
+      "lng": 126.7701,
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011499"
+    },
+    {
+      "region": "제주도",
+      "name": "협재해변",
+      "desc": "비양도가 보이는 에메랄드빛 서쪽 해변",
+      "kind": "해변",
+      "lat": 33.3951,
+      "lng": 126.2403,
+      "source": "https://www.visitjeju.net/en/detail/view?contentsid=CONT_000000000500697"
+    },
+    {
+      "region": "제주도",
+      "name": "함덕해수욕장",
+      "desc": "하얀 모래와 옥빛 바다, 서우봉이 감싼 해변",
+      "kind": "해변",
+      "lat": 33.5432,
+      "lng": 126.6699,
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713"
+    },
+    {
+      "region": "제주도",
+      "name": "섭지코지",
+      "desc": "제주 동쪽 끝 곶, 언덕 위 등대와 푸른 초원",
+      "kind": "해안",
+      "lat": 33.424,
+      "lng": 126.9307,
+      "source": "https://www.visitjeju.net/en/themtour/view?contentsid=CNTS_200000000011713"
+    },
+    {
+      "region": "제주도",
+      "name": "국립제주박물관",
+      "desc": "제주의 역사와 탐라 문화를 전시하는 박물관",
+      "kind": "박물관",
+      "lat": 33.5135,
+      "lng": 126.5487,
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=105005"
     }
   ]
 }
