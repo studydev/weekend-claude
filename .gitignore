@@ -1,0 +1,9 @@
+# 비밀값·개인 설정은 저장소에 올리지 않습니다
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# 운영체제 임시 파일
+.DS_Store
