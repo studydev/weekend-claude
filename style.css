@@ -260,6 +260,13 @@ main { padding-block: 28px 12px; }
   font-size: 0;
 }
 
+/* 손가락으로 누르기 편하게: 터치 기기에서는 누르는 영역을 44px 이상으로 */
+@media (pointer: coarse) {
+  .map-btn { min-height: 44px; padding-inline: 18px; }
+  .card a { display: inline-flex; align-items: center; min-height: 44px; }
+  .leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
+}
+
 .leaflet-popup-content { font-family: inherit; color: var(--ink); margin: 10px 14px; }
 .leaflet-popup-content strong { color: var(--blue-dark); }
 

@@ -22,6 +22,7 @@
   var markers = [];          // currentPlaces 와 같은 순서 (좌표가 없으면 null)
   var activeIndex = -1;
   var tileFailed = false;
+  var touchDevice = false;   // 휴대폰·태블릿이면 true: 한 손가락 드래그는 페이지 스크롤에 양보
 
   // ───── 작은 도구들 ─────
   function showStatus(message, isError) {
@@ -68,7 +69,11 @@
       layoutEl.style.gridTemplateColumns = "minmax(0, 1fr)";
       return;
     }
-    map = L.map(mapEl, { scrollWheelZoom: false })
+    // 터치 기기에서 지도가 한 손가락 드래그를 가로채면 페이지가 내려가지 않습니다.
+    // 그래서 터치 기기에서는 두 손가락으로만 움직이고(확대 버튼·핀치 가능), 마우스는 그대로 드래그합니다.
+    touchDevice = L.Browser.mobile ||
+      (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    map = L.map(mapEl, { scrollWheelZoom: false, dragging: !touchDevice })
       .setView(KOREA_VIEW.center, KOREA_VIEW.zoom);
 
     var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -107,14 +112,15 @@
 
   function renderMapNote() {
     if (!map) return;
+    var hint = touchDevice ? " 지도는 두 손가락으로 움직이고 확대해요." : "";
     if (!selected) {
-      setNote("점을 누르면 그 지역의 장소를 볼 수 있어요. 핀 위치는 대략적인 위치예요.");
+      setNote("점을 누르면 그 지역의 장소를 볼 수 있어요. 핀 위치는 대략적인 위치예요." + hint);
       return;
     }
     if (currentPlaces.length === 0) { setNote(""); return; }
     var missing = currentPlaces.some(function (p) { return !hasCoords(p); });
     setNote("핀 번호는 카드 번호와 같아요. 핀 위치는 대략적인 위치예요." +
-      (missing ? " 일부 장소는 아직 위치 정보가 없어요." : ""));
+      (missing ? " 일부 장소는 아직 위치 정보가 없어요." : "") + hint);
   }
 
   function renderMap() {
